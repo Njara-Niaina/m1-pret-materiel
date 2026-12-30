@@ -261,11 +261,15 @@ La gestion avancée des sessions PHP et l'organisation des requêtes SQL dans un
 
 **Une ligne de code que je ne saurais pas expliquer (fichier, ligne) :**
 
-À identifier pendant la relecture finale du code.
+function action_accueil(): void
+{
+    vue('accueil', [], 'Accueil');
+}
+déclare une fonction que le routeur peut appeler pour traiter la route d’accueil.
 
-**Part du travail assistée par l'IA (estimation en %) :**
+**Part du travail assistée par l'IA (estimation en 40%)**
 
-À estimer honnêtement selon le temps passé à utiliser et modifier les propositions de l'IA.
+L'IA m'a aidé pour plusieurs fichiers et explications, mais j'ai également réalisé des configurations, des tests et des adaptations.
 
 **Trois limites de mon code actuel (pour la séance 4) :**
 
@@ -276,6 +280,8 @@ La gestion avancée des sessions PHP et l'organisation des requêtes SQL dans un
 **Question à poser en début de séance 4 :**
 
 Comment organiser les requêtes SQL et les traitements métier dans des fichiers séparés pour améliorer encore la structure de l'application ?
+
+je peux placer les requêtes SQL dans des classes dédiées, par exemple EquipementRepository et PretRepository. Les règles métier — validation, durée maximale d’un prêt et disponibilité — vont dans des services ou modèles, comme PretService. Le contrôleur coordonne ces classes, puis transmet les données à la vue, qui se limite à l’affichage. Ainsi, chaque fichier a une responsabilité claire et la logique métier peut être testée sans lancer de requête HTTP
 
 **Niveau perçu après la séance :**
 

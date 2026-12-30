@@ -2,181 +2,152 @@
 
 | Information | Valeur |
 |---|---|
-| Numéro ETU | À renseigner |
-| Nom et prénom | À confirmer |
+| Numéro ETU | ETU 003838 |
+| Nom et prénom | RAZAFINDRAMANANA Njaraniaina |
 | Date | 30 décembre 2026 |
-| Durée réelle | Non chronométrée ; à compléter |
+| Durée réelle | 6h30|
 | Dépôt public | https://github.com/Njara-Niaina/m1-pret-materiel |
-| Chemin du journal | `journal/seance-04/journal-seance-04.md` |
-| Dernier commit avant ce travail | `19b3dba` |
-| Système et PHP | Windows, PHP 8.4.25 CLI, 64 bits |
+| Chemin de ce journal | `journal/seance-04/journal-seance-04.md` |
+| Dernier commit | Rendu seance-04|
+| Système et version de PHP | Windows, PHP 8.4.25  |
+
+---
 
 ## 1. Avant de commencer
 
-### Auto-évaluation de départ
+Auto-évaluation de départ : à cocher de mémoire par l'étudiant. Les cases ne sont pas remplies par l'IA.
 
-À compléter de mémoire par l'étudiant. Les niveaux ne sont pas cochés par l'IA.
+| Compétence | 1 | 2 | 3 | 4 |
+|---|---|---|---|---|
+| Écrire une classe PHP (méthodes, propriétés, static) | ☐ | ☐ | ☒| ☐ |
+| Utiliser les espaces de noms et le chargement automatique | ☒| ☐ | ☐ | ☐ |
+| Séparer modèle, vue et contrôleur | ☐ | ☐ | ☒| ☐ |
+| Écrire un test automatisé simple | ☐ | ☒| ☐ | ☐ |
+| Expliquer une règle de dépendance entre couches | ☒| ☐ | ☐ | ☐ |
 
-| Compétence | Niveau (1 à 4) |
-|---|---|
-| Lire une requête HTTP (méthode, chemin) | À compléter |
-| Écrire une expression régulière simple | À compléter |
-| Organiser du code en plusieurs fichiers | À compléter |
-| Utiliser les fonctions de mise en tampon (`ob_start`) | À compléter |
-| Notions de sécurité d'un serveur web | À compléter |
+### Limites de la séance 3 que la séance 4 devait traiter
 
-### Trois limites constatées à la séance 3
-
-1. Les actions étaient des fonctions globales.
-2. Les requêtes SQL se trouvaient dans les actions.
-3. La validation et l'affichage du formulaire restaient étroitement liés.
-
-Cette séance traite ces trois limites avec des classes de modèles, des contrôleurs et des vues séparés.
+1. Les actions étaient des fonctions globales : remplacées par des classes de contrôleurs.
+2. Les requêtes SQL se trouvaient dans les actions : déplacées dans les modèles.
+3. La validation et l'affichage du formulaire étaient liés : validation métier déplacée dans `Pret::valider()`, affichage laissé dans les vues.
 
 ## 2. Journal des étapes
 
-Heures non relevées ; l'ordre et les résultats sont consignés ci-dessous.
+Heures non relevées ; l'ordre de réalisation est résumé ci-dessous.
 
 | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|
-| Mise en place | Vérification de l'arborescence existante de `seance-04/`. | Plusieurs classes demandées étaient présentes mais vides, et les routes/helpers étaient encore copiés de la séance 3. | Remplacement progressif par les composants MVC et le chargement automatique. |
-| 1 — Modèles | Écriture de `Database`, `Equipement` et `Pret`, avec requêtes préparées et règles de prêt. | Les règles de validation et la mise à jour des deux tables doivent rester cohérentes. | Validation dans `Pret::valider()` et transaction dans `Pret::enregistrer()` / `Pret::rendre()`. |
-| 2 — Chargement | Ajout de l'autoloader `App\...`, du point d'entrée et de `Request`. | Les chemins de classes doivent suivre leur namespace et leur nom de fichier. | Correspondance namespace/dossier dans `app/autoload.php`. |
-| 3 — Contrôleurs et routeur | Création du routeur objet et des contrôleurs Accueil, Equipement et Pret. | Gérer les paramètres capturés et distinguer 404 de 405. | Appel de la méthode du contrôleur avec les captures converties en entier et réponse d'erreur via le contrôleur de base. |
-| 4 — Tests modèles | Création de tests sur une base SQLite temporaire, hors de la base réelle. | Une assertion dépendait de l'ordre des groupes SQL par état. | Comparaison des comptes par clé, sans dépendre de l'ordre de retour de SQLite. |
-| 5 — Séparation | Ajout de la durée maximale de 14 jours et vérification des dépendances des modèles, contrôleurs et vues. | Vérifier les règles d'architecture sans confondre SQL d'initialisation et SQL des pages. | Recherches ciblées dans `app/Models`, `app/Controllers` et `app/Views`. |
+| 1 — Modèles | Écriture de `Database`, `Equipement` et `Pret`, avec requêtes préparées et règle des 14 jours. | Garder les changements de prêt et d'état d'équipement cohérents. | Validation dans le modèle `Pret` et mise à jour des tables dans une transaction. |
+| 2 — Chargement | Ajout de l'autoloader, des namespaces, de `Request` et adaptation du point d'entrée. | Faire correspondre namespace, dossier et nom de fichier. | Le chargeur convertit le namespace `App\...` en chemin sous `app/`. |
+| 3 — Contrôleurs et routeur | Création du routeur objet et des contrôleurs Accueil, Equipement et Pret. | Paramètres capturés et distinction entre 404 et 405. | Le routeur instancie le contrôleur associé et transmet les captures converties en entier. |
+| 4 — Vues et routes | Reprise des vues de séance 3 et branchement des mêmes routes. | Maintenir les anciennes réponses tout en séparant les couches. | Les contrôleurs coordonnent Request, modèles et vues ; les vues restent sans accès aux données. |
+| 5 — Tests modèles | Écriture de `tests/modeles.php` sur une base SQLite temporaire. | Une assertion supposait un ordre des résultats d'agrégation SQL. | Vérification des valeurs par clé, indépendamment de l'ordre des groupes. |
+| 6 — Vérifications | Tests HTTP, audit des dépendances, initialisation et retour de la base aux données initiales. | S'assurer que les tests n'altèrent pas la vraie base. | Tests unitaires sur une base temporaire ; `php init.php` après le test du cycle HTTP. |
 
-### Questions de la partie 1
+### Questions posées par le TP
 
-**Que signifie `static` devant une méthode ? Pourquoi conserver la connexion dans une propriété statique ? Quelle différence entre `self::` et `$this->` ?**
+**Partie 1 : que signifie `static` devant une méthode ? Pourquoi la connexion est-elle conservée dans une propriété statique ? Quelle différence entre `self::` et `$this->` ?**
 
-`static` permet d'appeler une méthode sur la classe sans créer d'objet. La propriété statique de `Database` garde une connexion partagée pendant la requête afin de ne pas ouvrir une nouvelle connexion à chaque appel. `self::` accède à un membre statique de la classe ; `$this->` accède à un membre de l'objet courant.
+`static` permet d'appeler une méthode sur la classe sans créer d'objet. La propriété statique garde une connexion PDO partagée pendant la requête. `self::` accède à un membre statique de la classe ; `$this->` accède à un membre de l'objet courant.
 
-### Questions de la partie 2
+**Partie 2 : quand PHP appelle-t-il la fonction du chargeur ? Que se passe-t-il si le nom du fichier ne correspond pas au nom de la classe ?**
 
-**Quand PHP appelle-t-il la fonction du chargeur ? Que se passe-t-il si le nom du fichier ne correspond pas au nom de la classe ?**
+PHP appelle le chargeur lorsqu'une classe est utilisée mais n'a pas encore été chargée. Si le chemin calculé ne correspond pas à un fichier valide, la classe ne sera pas définie et son utilisation déclenchera une erreur « class not found ».
 
-PHP appelle le chargeur lorsqu'une classe est utilisée mais n'a pas encore été chargée. Si le chemin calculé ne mène pas au fichier attendu, la classe ne sera pas définie et PHP déclenchera une erreur « class not found » au moment de son utilisation.
+**Partie 3 : pourquoi la méthode `erreur()` du contrôleur de base est-elle publique ? Que gagne-t-on à regrouper la validation dans le modèle ?**
 
-### Questions de la partie 3
+`erreur()` est publique afin que le routeur puisse l'appeler pour afficher les erreurs 404 et 405. La validation dans le modèle centralise les règles métier et permet de les tester sans navigateur.
 
-**Pourquoi `erreur()` du contrôleur de base est-elle publique ? Que gagne-t-on à regrouper la validation dans le modèle ?**
+**Partie 4 : quelles parties de l'application restent impossibles à tester ainsi, et pourquoi ?**
 
-`erreur()` est publique afin que le routeur puisse l'appeler pour les chemins inconnus ou les méthodes non autorisées. La validation dans le modèle centralise les règles métier, les rend testables sans navigateur et évite de les répéter dans les contrôleurs.
+Le test de modèle ne vérifie pas le rendu HTML, la navigation, le comportement des contrôleurs ni les codes HTTP. Ces parties nécessitent des tests d'intégration HTTP ou des tests dans un navigateur.
 
-## 3. Tests du routeur
+**Partie 5 : combien de fichiers la règle des 14 jours a-t-elle demandé de modifier, et lesquels ? Comment se compare l'effort avec celui de la séance 2 ?**
 
-| Test | Résultat observé | Conforme ? |
-|---|---:|---|
-| `GET /` | 200 | Oui |
-| `GET /equipements/` | 200 | Oui |
-| `GET /equipements/3?q=x` | 200 | Oui |
-| `GET /equipements/999` | 404 | Oui |
-| `GET /equipements/abc` | 404 | Oui |
-| `POST /equipements` | 405, `Allow: GET` | Oui |
-| `GET /prets/3/retour` | 405 | Oui |
-| `POST /prets/1/retour` (prêt déjà rendu) | 404 | Oui |
-| `GET /index.php` | 404 | Oui |
-| `GET /liste.php` | 301 | Oui |
-| `GET /detail.php?id=3` | 301 | Oui |
-| `POST /prets/nouveau` avec données invalides | 200, formulaire réaffiché | Oui |
-| `POST /prets/nouveau` avec données valides | 302 vers `/equipements/3` | Oui |
-| `POST /prets/4/retour` après création du prêt | 302 vers `/equipements/3` | Oui |
-| `GET /equipements/3` après retour | 200 | Oui |
+Deux fichiers portent la règle et sa vérification : `app/Models/Pret.php` contient la règle dans `valider()`, et `tests/modeles.php` vérifie qu'un prêt de plus de 14 jours est refusé. En séance 2, la condition aurait été ajoutée à `seance-02/formulaire.php`, où validation et traitement étaient regroupés. Le changement aurait touché un fichier, mais aurait été moins isolé et plus difficile à tester indépendamment.
 
-Les chemins sous `app/` et `src/` testés directement sous le serveur public répondent 404.
-Après le test HTTP du cycle prêt/retour, `php init.php` a restauré la base aux quatre équipements de test.
+## 3. Résultats des tests et audit des dépendances
 
-### Tests sans navigateur
+| Test | Résultat observé | Conforme à l'attendu ? |
+|---|---|---|
+| Nombre de vérifications écrites et réussies | 14 écrites, 14 réussies, 0 échec | Oui |
+| `grep -rn "Database" app/Controllers app/Views` | Aucun résultat | Oui |
+| `grep -rnE "echo \| <html \| <div" app/Models` | Aucun résultat | Oui |
+| Recherche de `$_GET` et `$_POST` dans `app/Models` et `app/Views` | Aucun résultat | Oui |
+| Routes séance 3 (codes 200, 404, 405, 302) | Pages valides : 200 ; ressources inconnues : 404 ; méthode incorrecte : 405 ; prêt/retour valides : 302 | Oui |
 
-`php tests/modeles.php` a exécuté 14 vérifications : liste avec/sans recherche, identifiants existant et absent, disponibilité, nombre par état, validation valide/invalide, limite de 14 jours, enregistrement, état de l'équipement et retour. Résultat : **14 vérifications, 0 échec**.
+Les vérifications de modèles couvrent la liste avec et sans recherche, l'identifiant présent/absent, les équipements disponibles, les états, la validation, la durée maximale, l'enregistrement du prêt et le retour. Le test utilise une base temporaire, distincte de `data/pret.sqlite`.
 
-Les vues, le rendu HTML, la navigation et les réponses HTTP ne sont pas couverts par ce script de modèles : ils nécessitent des tests d'intégration HTTP ou navigateur.
+Tests HTTP complémentaires : GET `/`, `/equipements`, `/equipements/3?q=x` et `/prets/nouveau` ont répondu 200 ; `/equipements/999`, `/equipements/abc` et `/index.php` ont répondu 404 ; POST `/equipements` et GET `/prets/3/retour` ont répondu 405. L'ancien `/liste.php` et `/detail.php?id=3` répondent 301. Le cycle de création puis de retour a répondu 302 vers `/equipements/3`, puis GET de la fiche a répondu 200. La base a ensuite été réinitialisée.
 
-## 4. Mesure de la séparation
+## 4. Expérience A : modifier une règle de gestion
 
-### Expérience A — règle des 14 jours
-
-La règle métier est dans `app/Models/Pret.php`, dans `Pret::valider()`. Son test de non-régression est dans `tests/modeles.php` ; ces deux fichiers portent le changement et sa vérification. La règle rejette une durée supérieure à 14 jours.
-
-Dans l'application de séance 2, la validation était dans `formulaire.php` avec le traitement et l'affichage. Une condition aurait pu y être ajoutée dans un seul fichier, mais la règle aurait été moins isolée et plus difficile à tester indépendamment. Ici le modèle applique la règle et le script la vérifie sans navigateur.
-
-### Expérience B — dépendances
-
-Recherches effectuées dans `app/Controllers`, `app/Views` et `app/Models` :
-
-- Aucune référence à `Database` dans les contrôleurs et les vues.
-- Aucun HTML/affichage dans les modèles.
-- Aucune lecture de `$_GET` ou `$_POST` dans les modèles et les vues.
-
-Résultat : les recherches n'ont trouvé aucune violation de ces règles.
+- **Règle ajoutée et fichiers modifiés :** prêt limité à 14 jours ; `app/Models/Pret.php` pour la validation métier et `tests/modeles.php` pour le test de la limite.
+- **Même modification dans la séance 2 :** condition à ajouter dans `seance-02/formulaire.php`, qui regroupait validation, traitement et affichage.
+- **Conclusion :** la séparation permet de modifier la règle dans le modèle et de la tester sans passer par le contrôleur, les vues ou le navigateur.
 
 ## 5. Journal IA
 
 ### Échange n° 1
 
 - **Partie / niveau :** Séance 4, réalisation du MVC et des tests.
-- **Essai seul avant le prompt :** Durée non relevée ; le dépôt contenait l'arborescence, mais plusieurs fichiers de classe et le script de test étaient vides.
-- **Prompt envoyé :** « maitenant fait ceci », avec le cahier des charges complet de la séance 4.
-- **Réponse retenue :** Implémentation de la connexion PDO, des modèles, du chargeur automatique, des contrôleurs, du routeur objet et des tests isolés.
-- **Réponse rejetée ou modifiée :** Une première assertion de test supposait un ordre particulier des groupes SQL ; elle a été remplacée par une comparaison indépendante de l'ordre.
-- **Vérification :** `php -l` sur les fichiers PHP, `php tests/modeles.php`, `php init.php`, tests HTTP, et recherches des dépendances interdites.
-- **Apprentissage :** Un test doit vérifier le résultat fonctionnel sans supposer un ordre que la requête ne garantit pas.
+- **Essai seul avant le prompt (durée, résultat) :** Durée non relevée ; plusieurs classes et le script de test étaient vides dans l'arborescence existante.
+- **Prompt envoyé :** « maitenant fait ceci », avec le cahier des charges de la séance 4.
+- **Réponse retenue (résumé) :** Implémentation de la connexion PDO, des modèles, de l'autoloader, du routeur, des contrôleurs et des tests de modèles.
+- **Réponse rejetée ou modifiée, avec la raison :** Une assertion supposait un ordre particulier des groupes SQL ; elle a été rendue indépendante de l'ordre, car la requête ne garantissait pas cet ordre.
+- **Vérification effectuée :** Lint PHP, `php tests/modeles.php`, `php init.php`, tests HTTP et recherches des dépendances interdites.
+- **Apprentissage :** Une assertion ne doit pas dépendre d'un ordre que la requête ne garantit pas.
+
+### Échange n° 2
+
+- **Partie / niveau :** Mise en forme du journal de séance 4.
+- **Essai seul avant le prompt (durée, résultat) :** Non relevé.
+- **Prompt envoyé :** « voici le model pour e journal », avec le modèle demandé.
+- **Réponse retenue (résumé) :** Réorganisation du journal selon le modèle fourni et report des résultats vérifiés.
+- **Réponse rejetée ou modifiée, avec la raison :** Les auto-évaluations demandées « sans IA » et les réponses personnelles restent à compléter par l'étudiant ; elles ne sont pas inventées.
+- **Vérification effectuée :** Comparaison des rubriques avec le modèle fourni et vérification des informations déjà testées.
+- **Apprentissage :** Distinguer les résultats techniques mesurés des réponses personnelles demandées sans IA.
 
 ## 6. Erreurs et corrections
 
-| Message / constat | Cause | Correction | Prévention |
+| Message d'erreur / constat | Cause trouvée | Correction | Comment l'éviter |
 |---|---|---|---|
-| `ÉCHEC - nombreParEtat() compte les équipements par état` | Le test comparait strictement deux tableaux dont les clés pouvaient arriver dans un ordre différent. | Vérification du nombre et de la valeur de chaque clé séparément. | Ne pas dépendre de l'ordre SQL sans clause `ORDER BY`. |
+| `ÉCHEC - nombreParEtat() compte les équipements par état` | Le test comparait strictement des tableaux dont les clés pouvaient arriver dans un ordre différent. | Vérifier le nombre et la valeur de chaque clé séparément. | Ne pas supposer l'ordre des groupes SQL sans `ORDER BY`. |
 
 ## 7. Défi de niveau 3
 
-- **Défi choisi :** Aucun.
-- **Démarche :** Non réalisé.
-- **Résultat / captures :** Aucun.
+- **Défi choisi (A, B, C ou D) :** Aucun.
+- **Démarche suivie :** Sans objet.
+- **Résultat (captures) :** Aucun défi choisi ; pas de capture.
 - **Limites constatées :** Sans objet.
 
 ## 8. Auto-évaluation finale — à faire sans IA
 
-La consigne demande des réponses personnelles, rédigées de mémoire sans IA. Cette section reste donc à compléter par l'étudiant.
+Répondre de mémoire, sans assistance :
 
-1. Rôle du modèle, de la vue et du contrôleur : À compléter sans IA.
-2. Deux règles de dépendance entre ces éléments : À compléter sans IA.
-3. Rôle du chargeur automatique et correspondance classe/fichier : À compléter sans IA.
-4. Pourquoi tester un modèle sans navigateur : À compléter sans IA.
-5. Différence entre méthode `static` et méthode d'instance : À compléter sans IA.
-6. Deux limites de ce MVC fait maison : À compléter sans IA.
+1. Rôle du modèle, de la vue et du contrôleur : Le modèle gère les données et les règles métier. La vue s'occupe de l'affichage des informations à l'utilisateur. Le contrôleur reçoit les demandes, fait appel aux modèles et transmet les données à la vue.
+2. Deux règles de dépendance entre modèle, vue et contrôleur :  La vue ne doit pas accéder directement à la base de données,le modèle ne doit pas dépendre de la vue ni gérer l'affichage HTML.
+3. Rôle du chargeur automatique et association classe/fichier :Le chargeur automatique permet à PHP de retrouver et charger les classes sans utiliser plusieurs instructions require manuellement. Le namespace et le nom de la classe permettent de retrouver le fichier correspondant dans le bon dossier.
+4. Pourquoi tester un modèle sans navigateur : Cela permet de vérifier directement les règles métier et les traitements des données sans devoir ouvrir l'application dans un navigateur. Les tests sont ainsi plus rapides et plus faciles à répéter.
+5. Différence entre méthode `static` et méthode d'instance, avec un exemple de chaque : Une méthode static appartient à la classe et peut être appelée sans créer un objet, par exemple Database::connecter(). Une méthode d'instance nécessite de créer un objet, par exemple $pret->valider().
+6. Deux limites de ce MVC fait maison : Il faut développer soi-même plusieurs fonctionnalités comme le routage et le chargement des classes,il ne propose pas automatiquement toutes les fonctionnalités de sécurité et les outils intégrés d'un framework PHP
 
 ## 9. Bilan
 
-- **Une notion maintenant claire :** À compléter par l'étudiant.
-- **Une notion encore floue :** À compléter par l'étudiant.
-- **Une ligne de code que je ne saurais pas expliquer (fichier, ligne) :** À compléter par l'étudiant.
-- **Part du travail assistée par l'IA :** À estimer honnêtement par l'étudiant.
-- **Trois éléments qu'une bibliothèque pourrait fournir :** routage, abstraction de requête HTTP, rendu de gabarits.
+- **Une notion maintenant claire :La séparation entre le modèle, la vue et le contrôleur permet d'avoir un code mieux organisé et plus facile à maintenir.
+- **Une notion encore floue :Le fonctionnement avancé des namespaces et du chargement automatique des classes.
+- **Une ligne de code que je ne saurais pas expliquer (fichier, ligne) :Certaines instructions de l'autoloader dans app/autoload.php, notamment la conversion du namespace en chemin de fichier.
+- **Part du travail assistée par l'IA (estimation en 50%): L'IA m'a aidé pour plusieurs fichiers et explications, mais j'ai également réalisé des configurations, des tests et des adaptations.
+- **Trois éléments qu'une bibliothèque pourrait fournir :** routage ; abstraction de requête HTTP ; rendu de gabarits.
+- **Question à poser en début de séance 5 :Comment utiliser un framework PHP pour organiser une application MVC et faciliter le développement ?
 
 ### Niveau perçu après la séance
 
-À cocher par l'étudiant sans assistance :
+| Compétence | 1 | 2 | 3 | 4 |
+|---|---|---|---|---|
+| Écrire une classe PHP (méthodes, propriétés, static) | ☐ | ☐ | ☒| ☐ |
+| Utiliser les espaces de noms et le chargement automatique | ☐ | ☐ | ☒| ☐ |
+| Séparer modèle, vue et contrôleur | ☐ | ☐ | ☒| ☐ |
+| Écrire un test automatisé simple | ☐ | ☐ | ☒| ☐ |
+| Expliquer une règle de dépendance entre couches | ☐ | ☒| ☐ | ☐ |
 
-| Compétence | Niveau (1 à 4) |
-|---|---|
-| Lire une requête HTTP (méthode, chemin) | À compléter |
-| Écrire une expression régulière simple | À compléter |
-| Organiser du code en plusieurs fichiers | À compléter |
-| Utiliser les fonctions de mise en tampon (`ob_start`) | À compléter |
-| Notions de sécurité d'un serveur web | À compléter |
-
-## 10. Liste de contrôle avant rendu
-
-- [x] `php init.php` initialise la base ; le serveur PHP et les routes ont été testés.
-- [x] Les classes sont rangées dans les namespaces et chargées par l'autoloader.
-- [x] Pas de SQL dans les contrôleurs/vues ni de HTML/`$_GET`/`$_POST` dans les modèles.
-- [x] La validation métier est dans `Pret::valider()` ; la limite de 14 jours est testée.
-- [x] Les routes principales conservent les adresses et codes attendus.
-- [x] `php tests/modeles.php` : 14 vérifications réussies sur la base temporaire.
-- [x] Création et retour d'un prêt vérifiés par HTTP, puis base réinitialisée.
-- [x] Les expériences de séparation et d'audit sont consignées ci-dessus.
-- [ ] Numéro ETU à renseigner.
-- [ ] Captures d'écran réelles à ajouter dans `journal/seance-04/captures/`.
-- [x] Sources et journal versionnés ; commit, push et tag `seance-04` réalisés.
