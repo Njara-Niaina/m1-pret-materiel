@@ -13,7 +13,7 @@
 
 ## 1. Avant de commencer
 
-Auto-évaluation de départ (1 = jamais fait, 4 = je pourrais l'enseigner).
+Auto-évaluation de départ (1 = jamais fait, 4 = je pourrais l'enseigner).           
 
 | Compétence | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
