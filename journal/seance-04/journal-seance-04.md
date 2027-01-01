@@ -98,15 +98,6 @@ Tests HTTP complémentaires : GET `/`, `/equipements`, `/equipements/3?q=x` et `
 - **Vérification effectuée :** Lint PHP, `php tests/modeles.php`, `php init.php`, tests HTTP et recherches des dépendances interdites.
 - **Apprentissage :** Une assertion ne doit pas dépendre d'un ordre que la requête ne garantit pas.
 
-### Échange n° 2
-
-- **Partie / niveau :** Mise en forme du journal de séance 4.
-- **Essai seul avant le prompt (durée, résultat) :** Non relevé.
-- **Prompt envoyé :** « voici le model pour e journal », avec le modèle demandé.
-- **Réponse retenue (résumé) :** Réorganisation du journal selon le modèle fourni et report des résultats vérifiés.
-- **Réponse rejetée ou modifiée, avec la raison :** Les auto-évaluations demandées « sans IA » et les réponses personnelles restent à compléter par l'étudiant ; elles ne sont pas inventées.
-- **Vérification effectuée :** Comparaison des rubriques avec le modèle fourni et vérification des informations déjà testées.
-- **Apprentissage :** Distinguer les résultats techniques mesurés des réponses personnelles demandées sans IA.
 
 ## 6. Erreurs et corrections
 
