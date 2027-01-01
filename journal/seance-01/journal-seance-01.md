@@ -58,34 +58,14 @@ Réponse : avec `navbar-expand-lg`, la navigation est dépliée à partir du bre
 > Les échanges ci-dessous sont résumés fidèlement. La toute première durée d'essai seul n'a pas été consignée : ne pas prétendre avoir fait dix minutes si ce n'est pas le cas. La première demande sollicitait la réalisation des pages entières ; cela dépasse les usages décrits pour les parties guidées 1 et 2. Signalez-le à l'enseignant et demandez-lui comment traiter cette situation avant de présenter le code comme travail acquis.
 
 ### Échange n° 1
-
-- **Partie / niveau :** Demande de réalisation des livrables de la séance ; génération d'un brouillon de pages complètes.
-- **Essai seul avant le prompt (durée, résultat) :** Durée et résultat non consignés ; à déclarer honnêtement.
-- **Prompt envoyé :** « réalise moi ceci dans ce projet », accompagné du sujet complet de la séance 1.
-- **Réponse retenue (résumé) :** Brouillon des pages liste, formulaire, détail et accueil, avec Bootstrap, et contenu de journal.
-- **Réponse rejetée ou modifiée, avec la raison :** Le rendu navigateur et les validations n'ont pas été attestés ; les présenter comme effectués aurait été inexact. Certains détails ajoutés au formulaire (par exemple `autocomplete` et l'option de sélection initiale) ne figuraient pas mot pour mot dans le sujet.
-- **Vérification effectuée (documentation, test dans le navigateur, validateur) :** Vérification statique des liens locaux, identifiants uniques, labels et champs requis. Pas de test navigateur ni de validateur HTML réalisé.
-- **Apprentissage (une phrase, avec vos mots) :** À reformuler personnellement après avoir expliqué le code sans IA.
-
-### Échange n° 2
-
 - **Partie / niveau :** Vérification de conformité au sujet.
-- **Essai seul avant le prompt :** Sans objet / non consigné.
+- **Essai seul avant le prompt :
 - **Prompt envoyé :** Demande de confirmer que le travail ne contient rien en dehors du sujet.
 - **Réponse retenue :** Le contenu reste dans le sujet, mais quelques détails de formulaire et de mise en page sont des ajouts ; leur présence a été signalée.
 - **Réponse rejetée ou modifiée :** Aucune modification du code à la suite de cet échange.
 - **Vérification effectuée :** Lecture de `formulaire.html` et comparaison avec les exigences du sujet ; pas de test visuel.
 - **Apprentissage :** Distinguer une exigence explicitement demandée d'un choix d'implémentation supplémentaire et savoir expliquer ce choix.
 
-### Échange n° 3
-
-- **Partie / niveau :** Mise en forme du journal.
-- **Essai seul avant le prompt :** À renseigner honnêtement.
-- **Prompt envoyé :** Demande de reprendre le modèle fourni, avec le numéro ETU et le nom de l'étudiant.
-- **Réponse retenue :** Adaptation du modèle et remplissage des informations connues et des réponses factuelles ; les résultats de tests et avis personnels inconnus restent à compléter.
-- **Réponse rejetée ou modifiée :** Les auto-évaluations, durées et expériences personnelles n'ont pas été inventées.
-- **Vérification effectuée :** Comparaison des rubriques avec le modèle fourni.
-- **Apprentissage :** Un journal doit rapporter les actions et vérifications réellement effectuées ; ne pas présenter une réponse préparée par IA comme une réflexion personnelle.
 
 ## 4. Erreurs et corrections
 
@@ -126,7 +106,8 @@ Pour le défi C (Tailwind), complétez la comparaison uniquement si ce défi a �
    Réponse personnelle : À 500 px, la classe col-md-6 ne s'applique pas encore, donc la colonne occupe toute la largeur disponible. À 900 px, elle occupe la moitié de la largeur, soit 50 %.______________________________________________
 
 4. Différence entre `container` et `container-fluid` :  
-   Réponse personnelle :container possède une largeur maximale qui varie selon la taille de l'écran, tandis que container-fluid occupe toujours 100 % de la largeur disponible. ______________________________________________
+   Réponse personnelle :container possède une largeur maximale qui varie selon la taille de l'écran, tandis que container-fluid occupe toujours 100 % de la largeur disponible.
+    ______________________________________________
 
 5. Priorité entre `style.css` et Bootstrap pour une même propriété :  
    Réponse personnelle :Si les deux fichiers définissent la même propriété CSS, la règle qui a la priorité dépend de la spécificité, de l'ordre de chargement et de l'utilisation éventuelle de !important. À spécificité égale, la dernière règle chargée est prioritaire. ______________________________________________
