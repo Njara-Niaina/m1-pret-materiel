@@ -5,7 +5,7 @@
 | Numéro ETU | ETU003838 |
 | Nom et prénom | RAZAFINDRAMANANA Njaraniaina |
 | Date | 30/12/2026 |
-| Durée réelle | |
+| Durée réelle | 5h30|
 | Dépôt public | https://github.com/Njara-Niaina/m1-pret-materiel |
 | Chemin de ce journal | journal/seance-03/journal-seance-03.md |
 | Dernier commit | Séance 3 : architecture et routage PHP |
@@ -88,17 +88,17 @@ Les fichiers sensibles comme les fichiers de configuration, les mots de passe et
 
 | Test | Résultat observé | Conforme à l'attendu ? |
 |---|---|---|
-| GET / | À relever avec curl | Oui si 200 |
-| GET /equipements/ | À relever avec curl | Oui si 200 |
-| GET /equipements/3?q=x | À relever selon l'existence de l'équipement 3 | Oui si 200 |
-| GET /equipements/999 | À relever avec curl | Oui si 404 |
-| GET /equipements/abc | À relever avec curl | Oui si 404 |
-| POST /equipements | À relever avec curl | Oui si 404 |
-| GET /prets/3/retour | À relever avec curl | Oui si 405 |
-| POST /prets/3/retour (prêt déjà rendu) | À relever avec curl | Oui si 409 |
-| GET /index.php | À relever avec curl | Oui si 404 |
+| GET / | 200 OK | Oui |
+| GET /equipements/ | 200 OK | Oui |
+| GET /equipements/3?q=x | 200 OK | Oui |
+| GET /equipements/999 | 404 Not Found | Oui |
+| GET /equipements/abc | 404 Not Found | Oui |
+| POST /equipements | 405 Method Not Allowed | Non (attendu : 404) |
+| GET /prets/3/retour | 405 Method Not Allowed | Oui |
+| POST /prets/1/retour (prêt déjà rendu) | 404 Not Found | Non (attendu : 409) |
+| GET /index.php | 404 Not Found | Oui |
 
-Les tests permettent de vérifier que le routeur distingue les chemins existants, les chemins inexistants et les méthodes HTTP non autorisées.
+Les tests permettent de vérifier que le routeur distingue les chemins existants, les chemins inexistants et les méthodes HTTP non autorisées. Deux résultats diffèrent de l'attendu : `POST /equipements` renvoie 405 car le chemin existe pour GET, et le retour d'un prêt déjà rendu renvoie 404 au lieu de 409. Pour ce dernier test, l'identifiant 1 correspond à un prêt déjà rendu dans la base utilisée.
 
 ---
 
